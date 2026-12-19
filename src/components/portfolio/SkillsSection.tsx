@@ -1,11 +1,30 @@
 import { ScrollReveal } from "./ScrollReveal";
 
 const skillCategories = [
-  { title: "Languages", skills: ["C++", "JavaScript", "TypeScript", "Java"] },
-  { title: "Frontend", skills: ["React.js", "Next.js", "Tailwind CSS"] },
-  { title: "Backend", skills: ["Node.js", "Express.js"] },
-  { title: "Databases", skills: ["MongoDB", "MySQL", "Convex"] },
-  { title: "Tools", skills: ["Git", "GitHub", "VS Code", "Postman"] },
+  {
+    title: "Programming Languages",
+    skills: ["Python", "JavaScript", "TypeScript", "C++", "Java", "SQL"],
+  },
+  {
+    title: "AI / ML & Data Science",
+    skills: ["scikit-learn", "Pandas", "NumPy", "Matplotlib", "FastAPI", "Jupyter"],
+  },
+  {
+    title: "Frontend",
+    skills: ["React.js", "Next.js", "Tailwind CSS", "Framer Motion", "HTML5", "CSS3"],
+  },
+  {
+    title: "Backend",
+    skills: ["Node.js", "Express.js", "Flask", "REST APIs", "Prisma ORM"],
+  },
+  {
+    title: "Databases",
+    skills: ["MongoDB", "MySQL", "PostgreSQL", "Convex", "Neon DB"],
+  },
+  {
+    title: "Developer Tools",
+    skills: ["Git", "GitHub", "VS Code", "Postman", "Vercel", "Clerk", "Inngest"],
+  },
 ];
 
 export const SkillsSection = () => {

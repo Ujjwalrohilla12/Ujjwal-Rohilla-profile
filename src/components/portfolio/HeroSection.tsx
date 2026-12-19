@@ -1,74 +1,28 @@
 import { motion } from "framer-motion";
-import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Github, Linkedin, Mail, Download, MapPin } from "lucide-react";
 
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-    },
+    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
   },
 };
 
 const itemVariants = {
-  hidden: {
-    opacity: 0,
-    y: 30,
-    rotateX: -15,
-    filter: "blur(8px)"
-  },
+  hidden: { opacity: 0, y: 30, filter: "blur(8px)" },
   visible: {
     opacity: 1,
     y: 0,
-    rotateX: 0,
     filter: "blur(0px)",
-    transition: {
-      duration: 0.8,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
-
-const buttonVariants = {
-  idle: { scale: 1, rotateY: 0 },
-  hover: {
-    scale: 1.05,
-    rotateY: 5,
-    transition: {
-      duration: 0.3,
-      ease: "easeOut",
-    },
-  },
-  tap: { scale: 0.95 },
-};
-
-const socialVariants = {
-  hidden: { opacity: 0, scale: 0, rotate: -180 },
-  visible: (i: number) => ({
-    opacity: 1,
-    scale: 1,
-    rotate: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.6,
-      ease: [0.34, 1.56, 0.64, 1],
-      type: "spring",
-      stiffness: 100,
-    },
-  }),
-  hover: {
-    scale: 1.2,
-    rotate: 15,
-    transition: { duration: 0.2 },
+    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
 export const HeroSection = () => {
   return (
     <section className="min-h-screen flex items-center section-padding pt-24 relative overflow-hidden">
-      {/* Background animation */}
+      {/* Subtle background gradient */}
       <motion.div
         className="absolute inset-0 opacity-5"
         animate={{
@@ -87,27 +41,21 @@ export const HeroSection = () => {
         animate="visible"
         className="max-w-6xl mx-auto w-full relative z-10"
       >
+        {/* Open to Work badge */}
+        <motion.div variants={itemVariants} className="mb-6">
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+            Open to Remote Internships &amp; Entry-Level Roles
+          </span>
+        </motion.div>
+
         <motion.div variants={itemVariants}>
-          <motion.p
-            className="heading-section mb-6"
-            whileHover={{
-              scale: 1.05,
-              textShadow: "0 0 8px hsl(var(--primary))",
-            }}
-          >
-            Full Stack Developer
-          </motion.p>
+          <p className="heading-section mb-4">Full Stack Developer · AI/ML Enthusiast</p>
         </motion.div>
 
         <motion.h1
           variants={itemVariants}
           className="heading-xl text-balance max-w-3xl"
-          whileHover={{
-            scale: 1.02,
-            rotateX: 2,
-            textShadow: "0 4px 20px rgba(0,0,0,0.1)",
-          }}
-          style={{ perspective: "1000px" }}
         >
           Hi, I'm{" "}
           <motion.span
@@ -118,7 +66,6 @@ export const HeroSection = () => {
                 "linear-gradient(45deg, hsl(var(--accent)), hsl(var(--primary)))",
                 "linear-gradient(45deg, hsl(var(--primary)), hsl(var(--accent)))",
               ],
-              opacity: [1, 1, 1],
             }}
             transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
             style={{
@@ -136,58 +83,55 @@ export const HeroSection = () => {
 
         <motion.p
           variants={itemVariants}
-          className="mt-6 text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed"
-          whileHover={{
-            scale: 1.01,
-            filter: "brightness(1.1)",
-          }}
+          className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed"
         >
-          I build intelligent, scalable, and user-focused web applications with the MERN stack and AI/ML.
+          B.Tech CSE student building intelligent, scalable web applications with the MERN stack,
+          Python, and AI/ML. 3 internships · 6+ projects · Seeking remote opportunities.
         </motion.p>
+
+        <motion.div variants={itemVariants} className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+          <MapPin size={14} className="text-primary" />
+          <span>Delhi, India · Available for Remote Work</span>
+        </motion.div>
 
         <motion.div
           variants={itemVariants}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
           <motion.a
-            href="#projects"
-            variants={buttonVariants}
-            initial="idle"
-            whileHover="hover"
-            whileTap="tap"
+            href="/Ujjwal_Rohilla_Resume.pdf"
+            download="Ujjwal_Rohilla_Resume.pdf"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-medium text-sm transition-all duration-300 shadow-lg hover:shadow-xl"
-            style={{ transformStyle: "preserve-3d" }}
           >
-            <motion.span
-              animate={{ x: [0, 2, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            >
-              View Projects
-            </motion.span>
-            <motion.div
-              animate={{ y: [0, 2, 0] }}
-              transition={{ duration: 1, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-            >
-              <ArrowDown size={16} />
-            </motion.div>
+            <Download size={16} />
+            Download Resume
+          </motion.a>
+
+          <motion.a
+            href="#projects"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-border text-foreground font-medium text-sm hover:bg-secondary transition-all duration-300"
+          >
+            View Projects
+            <ArrowDown size={16} />
           </motion.a>
 
           <motion.a
             href="#contact"
-            variants={buttonVariants}
-            initial="idle"
-            whileHover="hover"
-            whileTap="tap"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-border text-foreground font-medium text-sm hover:bg-secondary transition-all duration-300 hover:shadow-lg"
-            style={{ transformStyle: "preserve-3d" }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary/40 text-primary font-medium text-sm hover:bg-primary/10 transition-all duration-300"
           >
-            Contact Me
+            Hire Me
           </motion.a>
         </motion.div>
 
         <motion.div
           variants={itemVariants}
-          className="mt-12 flex items-center gap-5"
+          className="mt-10 flex items-center gap-5"
         >
           {[
             { icon: Github, href: "https://github.com/Ujjwalrohilla12", label: "GitHub" },
@@ -197,16 +141,14 @@ export const HeroSection = () => {
             <motion.a
               key={label}
               href={href}
-              target="_blank"
+              target={href.startsWith("http") ? "_blank" : undefined}
               rel="noopener noreferrer"
               aria-label={label}
-              custom={i}
-              variants={socialVariants}
-              initial="hidden"
-              animate="visible"
-              whileHover="hover"
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.8 + i * 0.1, duration: 0.4, type: "spring" }}
+              whileHover={{ scale: 1.2 }}
               className="text-muted-foreground hover:text-primary transition-all duration-300 p-2 rounded-full hover:bg-secondary/50"
-              style={{ transformStyle: "preserve-3d" }}
             >
               <Icon size={20} />
             </motion.a>

@@ -1,20 +1,83 @@
-import { useState, useEffect } from "react";
 import { ScrollReveal } from "./ScrollReveal";
-import { ExternalLink, Github, Star, ChevronDown } from "lucide-react";
+import { ExternalLink, Github, Star } from "lucide-react";
 
-interface Repo {
+interface Project {
   id: number;
   name: string;
-  description: string | null;
-  html_url: string;
-  homepage: string | null;
-  language: string | null;
-  stargazers_count: number;
-  fork: boolean;
-  topics: string[];
+  description: string;
+  longDescription: string;
+  tech: string[];
+  github: string;
+  live?: string;
+  featured?: boolean;
+  category: "ai-ml" | "fullstack" | "web";
 }
 
-const PINNED = ["Tour_Planner", "DICE_ROLL"];
+const projects: Project[] = [
+  {
+    id: 1,
+    name: "AI Trip Planner",
+    description: "Intelligent travel planning app with AI-powered personalized itineraries, hotel recommendations, and interactive maps.",
+    longDescription: "Full-stack Next.js application using Google Gemini API for AI-powered trip generation, Convex for real-time database, Clerk for authentication, and Google Places API for location data.",
+    tech: ["Next.js", "TypeScript", "Google Gemini API", "Convex", "Clerk", "Tailwind CSS", "Framer Motion"],
+    github: "https://github.com/Ujjwalrohilla12/Tour_Planner",
+    featured: true,
+    category: "fullstack",
+  },
+  {
+    id: 2,
+    name: "Mental Health Prediction",
+    description: "ML model predicting student mental health impact from social media usage patterns using scikit-learn and FastAPI.",
+    longDescription: "End-to-end machine learning project: data preprocessing, feature engineering, model training with scikit-learn, and a FastAPI backend serving predictions via a web interface.",
+    tech: ["Python", "scikit-learn", "Pandas", "FastAPI", "Jupyter Notebook", "HTML/CSS/JS"],
+    github: "https://github.com/Ujjwalrohilla12",
+    featured: true,
+    category: "ai-ml",
+  },
+  {
+    id: 3,
+    name: "AegisFlow — Project Management System",
+    description: "Full-stack intelligent project management platform with workspaces, task tracking, analytics, and real-time collaboration.",
+    longDescription: "Built with React, Node.js, Express, Prisma ORM, Neon PostgreSQL, and Clerk Auth. Features include workspace management, task analytics with Recharts, calendar view, and background jobs with Inngest.",
+    tech: ["React", "Node.js", "Express.js", "Prisma", "PostgreSQL", "Clerk", "Redux Toolkit", "Recharts"],
+    github: "https://github.com/Ujjwalrohilla12/Project-Management-System",
+    category: "fullstack",
+  },
+  {
+    id: 4,
+    name: "Taskora — Task Management App",
+    description: "Modern task management application with role-based access, project boards, and team collaboration features.",
+    longDescription: "Full-stack app with React + Vite frontend and Node.js/Express backend. Features include member management, permission guards, and a clean dashboard UI.",
+    tech: ["React", "TypeScript", "Node.js", "Express.js", "Tailwind CSS", "Vite"],
+    github: "https://github.com/Ujjwalrohilla12",
+    category: "fullstack",
+  },
+  {
+    id: 5,
+    name: "Dice Roll Simulator",
+    description: "Interactive dice roll simulator with rolling history, statistics, and clean Unicode dice UI.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    longDescription: "A fun interactive web app with dice rolling animations, history tracking, and probability statistics.",
+    github: "https://github.com/Ujjwalrohilla12/DICE_ROLL",
+    category: "web",
+  },
+  {
+    id: 6,
+    name: "CodSoft Web Projects",
+    description: "Collection of responsive web development projects built during the CodSoft internship program.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    longDescription: "Multiple web projects covering responsive layouts, interactive UI components, and modern CSS techniques.",
+    github: "https://github.com/Ujjwalrohilla12/Codsoft",
+    category: "web",
+  },
+];
+
+const categoryLabels: Record<string, string> = {
+  "all": "All",
+  "ai-ml": "AI / ML",
+  "fullstack": "Full Stack",
+  "web": "Web",
+};
 
 const languageColors: Record<string, string> = {
   TypeScript: "hsl(210, 60%, 55%)",
@@ -22,39 +85,18 @@ const languageColors: Record<string, string> = {
   Python: "hsl(210, 55%, 50%)",
   HTML: "hsl(12, 75%, 55%)",
   CSS: "hsl(264, 50%, 55%)",
-  Java: "hsl(20, 65%, 50%)",
+  "Next.js": "hsl(0, 0%, 70%)",
+  React: "hsl(193, 95%, 68%)",
 };
 
-const fallbackProjects: Repo[] = [
-  { id: 1, name: "Tour_Planner", description: "AI-powered tour planner that creates personalized travel itineraries using intelligent algorithms.", html_url: "https://github.com/Ujjwalrohilla12/Tour_Planner", homepage: null, language: "TypeScript", stargazers_count: 0, fork: false, topics: [] },
-  { id: 2, name: "DICE_ROLL", description: "Interactive dice roll simulator with rolling history and clean Unicode dice UI.", html_url: "https://github.com/Ujjwalrohilla12/DICE_ROLL", homepage: null, language: "HTML", stargazers_count: 0, fork: false, topics: [] },
-  { id: 3, name: "BASIC_CALCULATOR", description: "A clean, functional calculator built with HTML, CSS and JavaScript.", html_url: "https://github.com/Ujjwalrohilla12/BASIC_CALCULATOR", homepage: null, language: "HTML", stargazers_count: 0, fork: false, topics: [] },
-  { id: 4, name: "Codsoft", description: "Collection of web development projects from CodSoft internship.", html_url: "https://github.com/Ujjwalrohilla12/Codsoft", homepage: null, language: "CSS", stargazers_count: 0, fork: false, topics: [] },
-  { id: 5, name: "assignment", description: "Python-based assignments covering automation and data processing.", html_url: "https://github.com/Ujjwalrohilla12/assignment", homepage: null, language: "Python", stargazers_count: 0, fork: false, topics: [] },
-  { id: 6, name: "profile", description: "Personal portfolio website showcasing projects and skills.", html_url: "https://github.com/Ujjwalrohilla12/profile", homepage: null, language: "CSS", stargazers_count: 0, fork: false, topics: [] },
-];
+import { useState } from "react";
 
 export const ProjectsSection = () => {
-  const [repos, setRepos] = useState<Repo[]>(fallbackProjects);
-  const [showAll, setShowAll] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<"all" | "ai-ml" | "fullstack" | "web">("all");
 
-  useEffect(() => {
-    fetch("https://api.github.com/users/Ujjwalrohilla12/repos?sort=updated&per_page=30")
-      .then((res) => res.json())
-      .then((data: Repo[]) => {
-        if (Array.isArray(data)) {
-          const filtered = data.filter(
-            (r) => !r.fork && r.name !== "Ujjwalrohilla12" && r.name !== "Graphics"
-          );
-          if (filtered.length > 0) setRepos(filtered);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
-  const pinned = repos.filter((r) => PINNED.includes(r.name));
-  const rest = repos.filter((r) => !PINNED.includes(r.name));
-  const visible = showAll ? rest : rest.slice(0, 4);
+  const filtered = activeFilter === "all" ? projects : projects.filter((p) => p.category === activeFilter);
+  const featured = filtered.filter((p) => p.featured);
+  const rest = filtered.filter((p) => !p.featured);
 
   return (
     <section id="projects" className="section-padding py-24">
@@ -64,94 +106,124 @@ export const ProjectsSection = () => {
           <h2 className="heading-lg text-foreground">Things I've built</h2>
         </ScrollReveal>
 
-        {/* Pinned */}
-        {pinned.length > 0 && (
-          <div className="mt-12 grid md:grid-cols-2 gap-6">
-            {pinned.map((repo, i) => (
-              <ScrollReveal key={repo.id} delay={0.08 * i}>
-                <ProjectCard repo={repo} featured />
+        <ScrollReveal delay={0.1}>
+          <div className="mt-8 flex flex-wrap gap-2">
+            {Object.entries(categoryLabels).map(([key, label]) => (
+              <button
+                key={key}
+                onClick={() => setActiveFilter(key as typeof activeFilter)}
+                className={`px-4 py-2 text-sm rounded-lg font-medium transition-all duration-200 active:scale-[0.97] ${
+                  activeFilter === key
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-secondary text-secondary-foreground hover:bg-muted"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </ScrollReveal>
+
+        {featured.length > 0 && (
+          <div className="mt-8 grid md:grid-cols-2 gap-6">
+            {featured.map((project, i) => (
+              <ScrollReveal key={project.id} delay={0.08 * i}>
+                <ProjectCard project={project} featured />
               </ScrollReveal>
             ))}
           </div>
         )}
 
-        {/* Rest */}
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {visible.map((repo, i) => (
-            <ScrollReveal key={repo.id} delay={0.06 * i}>
-              <ProjectCard repo={repo} />
+        <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {rest.map((project, i) => (
+            <ScrollReveal key={project.id} delay={0.06 * i}>
+              <ProjectCard project={project} />
             </ScrollReveal>
           ))}
         </div>
 
-        {rest.length > 4 && (
-          <div className="mt-8 text-center">
-            <button
-              onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-secondary transition-all duration-200 active:scale-[0.97]"
+        <ScrollReveal delay={0.2}>
+          <div className="mt-10 text-center">
+            <a
+              href="https://github.com/Ujjwalrohilla12"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-secondary transition-all duration-200"
             >
-              {showAll ? "Show Less" : `Show All (${rest.length})`}
-              <ChevronDown size={16} className={`transition-transform duration-200 ${showAll ? "rotate-180" : ""}`} />
-            </button>
+              <Github size={16} />
+              View All on GitHub
+            </a>
           </div>
-        )}
+        </ScrollReveal>
       </div>
     </section>
   );
 };
 
-const ProjectCard = ({ repo, featured }: { repo: Repo; featured?: boolean }) => {
-  const desc = repo.description || `A ${repo.language || "code"} project by Ujjwal Rohilla.`;
+const ProjectCard = ({ project, featured }: { project: Project; featured?: boolean }) => {
+  const primaryTech = project.tech[0];
   return (
     <div className={`card-surface p-6 h-full flex flex-col ${featured ? "border-primary/20" : ""}`}>
       <div className="flex items-start justify-between gap-3 mb-3">
         <h3 className={`font-semibold text-foreground ${featured ? "text-lg" : "text-base"}`}>
-          {repo.name.replace(/_/g, " ")}
+          {project.name}
         </h3>
-        {featured && (
-          <span className="shrink-0 text-xs font-mono px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
-            Featured
+        <div className="flex items-center gap-1.5 shrink-0">
+          {featured && (
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
+              Featured
+            </span>
+          )}
+          {project.category === "ai-ml" && (
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20">
+              AI/ML
+            </span>
+          )}
+        </div>
+      </div>
+
+      <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-4">
+        {featured ? project.longDescription : project.description}
+      </p>
+
+      <div className="flex flex-wrap gap-1.5 mb-4">
+        {project.tech.slice(0, featured ? 6 : 4).map((t) => (
+          <span key={t} className="text-xs px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground border border-border">
+            {t}
+          </span>
+        ))}
+        {project.tech.length > (featured ? 6 : 4) && (
+          <span className="text-xs px-2 py-0.5 rounded-md bg-secondary text-muted-foreground border border-border">
+            +{project.tech.length - (featured ? 6 : 4)}
           </span>
         )}
       </div>
 
-      <p className="text-sm text-muted-foreground leading-relaxed flex-1 mb-4">{desc}</p>
-
       <div className="flex items-center justify-between mt-auto">
-        <div className="flex items-center gap-3">
-          {repo.language && (
-            <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <span
-                className="w-2.5 h-2.5 rounded-full"
-                style={{ backgroundColor: languageColors[repo.language] || "hsl(215, 15%, 50%)" }}
-              />
-              {repo.language}
-            </span>
-          )}
-          {repo.stargazers_count > 0 && (
-            <span className="flex items-center gap-1 text-xs text-muted-foreground">
-              <Star size={12} />
-              {repo.stargazers_count}
-            </span>
-          )}
-        </div>
+        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <span
+            className="w-2.5 h-2.5 rounded-full"
+            style={{ backgroundColor: languageColors[primaryTech] || "hsl(215, 15%, 50%)" }}
+          />
+          {primaryTech}
+        </span>
 
         <div className="flex items-center gap-2">
           <a
-            href={repo.html_url}
+            href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors active:scale-95"
+            className="text-muted-foreground hover:text-foreground transition-colors"
             aria-label="GitHub"
           >
             <Github size={16} />
           </a>
-          {repo.homepage && (
+          {project.live && (
             <a
-              href={repo.homepage}
+              href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors active:scale-95"
+              className="text-muted-foreground hover:text-primary transition-colors"
               aria-label="Live Demo"
             >
               <ExternalLink size={16} />

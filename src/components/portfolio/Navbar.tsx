@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, Download } from "lucide-react";
 import { useTheme } from "next-themes";
 
 const links = [
@@ -8,7 +8,7 @@ const links = [
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Certifications", href: "#certifications" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -37,7 +37,7 @@ export const Navbar = () => {
           UR<span className="text-primary">.</span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-6">
           {links.map((l) => (
             <a
               key={l.href}
@@ -47,9 +47,18 @@ export const Navbar = () => {
               {l.label}
             </a>
           ))}
+          <a
+            href="/Ujjwal_Rohilla_Resume.pdf"
+            download="Ujjwal_Rohilla_Resume.pdf"
+            className="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors duration-200"
+          >
+            <Download size={14} />
+            Resume
+          </a>
           <button
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             className="text-muted-foreground hover:text-foreground transition-colors duration-200"
+            aria-label="Toggle theme"
           >
             {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
           </button>
@@ -58,6 +67,7 @@ export const Navbar = () => {
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="md:hidden text-foreground active:scale-95 transition-transform"
+          aria-label="Toggle menu"
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -83,6 +93,15 @@ export const Navbar = () => {
                   {l.label}
                 </a>
               ))}
+              <a
+                href="/Ujjwal_Rohilla_Resume.pdf"
+                download="Ujjwal_Rohilla_Resume.pdf"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2 py-2 text-sm text-primary hover:text-primary/80 transition-colors"
+              >
+                <Download size={16} />
+                Download Resume
+              </a>
               <button
                 onClick={() => {
                   setTheme(theme === "dark" ? "light" : "dark");
