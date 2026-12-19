@@ -28,8 +28,9 @@ export const AboutSection = () => {
           <ScrollReveal delay={0.1}>
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p>
-                I'm a B.Tech Computer Science & Engineering student at Maharaja Surajmal Institute
-                of Technology, Delhi, with a strong foundation in full-stack development and a
+                I'm a B.Tech Computer Science & Engineering student at University School of
+                Information, Communication and Technology (USICT), GGSIPU, Delhi, with a strong
+                foundation in full-stack development and a
                 growing specialization in AI/ML and Data Science.
               </p>
               <p>

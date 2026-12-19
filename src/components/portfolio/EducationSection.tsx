@@ -5,7 +5,7 @@ const education = [
   {
     degree: "Bachelor of Technology (B.Tech)",
     field: "Computer Science & Engineering",
-    institution: "Maharaja Surajmal Institute of Technology",
+    institution: "University School of Information, Communication and Technology (USICT)",
     university: "Guru Gobind Singh Indraprastha University (GGSIPU)",
     location: "Delhi, India",
     period: "2022 – 2026",
